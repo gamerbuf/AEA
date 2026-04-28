@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Auto Checker</title>
+</head>
+<body>
+
+<h2>Код енгіз:</h2>
+
+<textarea id="code" rows="10" cols="50">
+const [a, b] = process.argv.slice(2).map(Number);
+console.log(a + b);
+</textarea>
+
+<br><br>
+<button onclick="sendCode()">Тексеру</button>
+
+<h3 id="result"></h3>
+
+<script>
+function sendCode() {
+  const code = document.getElementById("code").value;
+
+  fetch("http://localhost:3000/check", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ code })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("result").innerText = data.result;
+  });
+}
+</script>
+
+</body>
+</html>
